@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff5fb">
+<title>My Weekly Timetable ♡</title>
+<style>
+:root{
+ --bg:#fff7fb;--paper:#fffdfd;--ink:#594b60;--muted:#a797aa;--line:#f2e7ef;
+ --pink:#f8dce9;--pink2:#f4c7dc;--lav:#e9e0fa;--blue:#deedfa;
+ --green:#e1f1e7;--yellow:#fff0d5;--shadow:0 12px 34px rgba(161,119,153,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family: "Nunito","Segoe UI",system-ui,sans-serif;
+ background:radial-gradient(ellipse at 10% 0%,#ffeaf4 0,transparent 35%),
+ radial-gradient(ellipse at 100% 20%,#eee8ff 0,transparent 34%),var(--bg);min-height:100vh}
+.page{max-width:1440px;margin:auto;padding:34px 26px 46px}
+.hero{text-align:center;margin-bottom:24px}
+.eyebrow{display:inline-block;padding:7px 14px;border:1px solid #f2dce9;background:#fff9fc;border-radius:99px;color:#b184a0;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(32px,4vw,48px);letter-spacing:-1px;margin:13px 0 7px;color:#735b75}
+.subtitle{color:#a58fa6;font-size:14px;margin:0}
+.decor{color:#d9a9c4;margin:0 8px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 14px;flex-wrap:wrap}
+.week-label{font-size:13px;color:#9a849d;letter-spacing:.4px}
+.actions{display:flex;gap:8px}
+button{border:1px solid #eedce9;background:#fffafd;color:#866b83;border-radius:12px;padding:9px 13px;font-weight:650;font-size:12px;cursor:pointer}
+button:hover{background:#fbedf5}
+button.primary{background:#f3d5e5;border-color:#f0cadd;color:#76586f}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tag{font-size:11px;padding:7px 11px;border-radius:99px;color:#796b7d}
+.tag:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:currentColor;vertical-align:1px}
+.tag.school{background:#fce8f0;color:#bd829e}.tag.math{background:#eee6fb;color:#9077bb}
+.tag.physics{background:#e5f1fb;color:#7399bd}.tag.chem{background:#e5f3e9;color:#79a286}
+.tag.ielts{background:#fff1dc;color:#b18a4f}
+.board-shell{background:rgba(255,255,255,.72);border:1px solid #f0e3ed;border-radius:22px;padding:12px;box-shadow:var(--shadow);overflow:hidden}
+.board-scroll{overflow-x:auto;padding-bottom:4px}
+.board{min-width:900px;display:grid;grid-template-columns:68px repeat(7,minmax(105px,1fr));}
+.corner{height:52px;display:flex;align-items:center;justify-content:center;color:#b39eaf;font-size:11px}
+.dayhead{height:52px;margin:0 3px 8px;background:#fff7fb;border:1px solid #f4e7ef;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:750;color:#856d84}
+.dayhead.sun{background:#f6f0ff;color:#927eb0}
+.timecol{display:grid;grid-template-rows:repeat(16,48px);padding-right:8px}
+.hour{font-size:10px;color:#b09fb2;text-align:right;transform:translateY(-7px);font-variant-numeric:tabular-nums}
+.daycol{position:relative;height:768px;margin:0 3px;border:1px solid #f3eaf1;border-radius:12px;background-color:#fffefe;
+ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 47px,#f5edf3 47px,#f5edf3 48px);}
+.lesson{position:absolute;left:5px;right:5px;border-radius:10px;padding:7px 5px;text-align:center;display:flex;flex-direction:column;justify-content:center;overflow:hidden;border:1px solid transparent}
+.lesson b{font-size:11px;line-height:1.25;font-weight:800}
+.lesson span{font-size:10px;margin-top:4px;opacity:.8;font-variant-numeric:tabular-nums}
+.lesson.school{background:#fce8f0;border-color:#f7d6e5;color:#a76d89}
+.lesson.math{background:#eee6fb;border-color:#e2d6f6;color:#8166ac}
+.lesson.physics{background:#e5f1fb;border-color:#d3e6f6;color:#6489ad}
+.lesson.chem{background:#e5f3e9;border-color:#d5eadb;color:#668f74}
+.lesson.ielts{background:#fff1dc;border-color:#f8e4bd;color:#a17c40}
+.tbd{margin:14px 2px 0;padding:12px 14px;border:1px dashed #ead9e7;border-radius:14px;background:#fffafd;color:#9b8299;font-size:12px;display:flex;gap:8px;align-items:center}
+.tbd strong{color:#876d86}
+.foot{text-align:center;color:#b09eaf;font-size:11px;margin-top:18px}
+@media(max-width:650px){.page{padding:25px 12px 30px}.hero{margin-bottom:18px}h1{font-size:34px}.topline{margin-top:18px}.board-shell{padding:8px;border-radius:17px}.board{min-width:850px}.daycol{margin:0 2px}.lesson b{font-size:10px}}
+@media print{body{background:white}.page{max-width:none;padding:10px}.actions{display:none}.board-shell{box-shadow:none}.board-scroll{overflow:visible}.board{min-width:0}.daycol{print-color-adjust:exact;-webkit-print-color-adjust:exact}.lesson{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main class="page">
+ <header class="hero">
+  <div class="eyebrow">a little plan for a lovely week</div>
+  <h1>My Weekly Timetable <span class="decor">♡</span></h1>
+  <p class="subtitle">Sắp xếp từng ngày, dành thời gian cho những điều quan trọng.</p>
+ </header>
+ <div class="topline">
+  <div class="week-label">✦ &nbsp; THỜI GIAN BIỂU HẰNG TUẦN &nbsp; · &nbsp; 06:00 — 22:00</div>
+  <div class="actions">
+   <button onclick="window.print()">In / Lưu PDF</button>
+   <button class="primary" onclick="location.reload()">Làm mới</button>
+  </div>
+ </div>
+ <div class="legend">
+  <span class="tag school">Học trên trường</span><span class="tag math">Toán</span>
+  <span class="tag physics">Lý</span><span class="tag chem">Hóa</span><span class="tag ielts">IELTS</span>
+ </div>
+ <section class="board-shell">
+  <div class="board-scroll">
+   <div class="board" id="board"></div>
+  </div>
+ </section>
+ <div class="tbd"><span>✧</span><div><strong>IELTS tối thứ 3</strong> · Chưa có giờ cụ thể nên mình để riêng ở đây, không tự đoán giờ học.</div></div>
+ <div class="foot">made with love &nbsp; ♡ &nbsp; one week at a time</div>
+</main>
+<script>
+const days=["Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7","Chủ nhật"];
+const events=[
+ {d:0,s:7,e:11.25,n:"Học trên trường",t:"07:00 – 11:15",c:"school"},
+ {d:1,s:7,e:11.25,n:"Học trên trường",t:"07:00 – 11:15",c:"school"},
+ {d:2,s:7,e:11.25,n:"Học trên trường",t:"07:00 – 11:15",c:"school"},
+ {d:2,s:17,e:19,n:"Toán",t:"17:00 – 19:00",c:"math"},
+ {d:2,s:19,e:21,n:"Lý",t:"19:00 – 21:00",c:"physics"},
+ {d:3,s:7,e:11.25,n:"Học trên trường",t:"07:00 – 11:15",c:"school"},
+ {d:3,s:19.5,e:21.5,n:"Hóa",t:"19:30 – 21:30",c:"chem"},
+ {d:4,s:7,e:11.25,n:"Học trên trường",t:"07:00 – 11:15",c:"school"},
+ {d:4,s:15,e:19,n:"Toán",t:"15:00 – 19:00",c:"math"},
+ {d:5,s:7,e:11.25,n:"Học trên trường",t:"07:00 – 11:15",c:"school"},
+ {d:5,s:17,e:19,n:"IELTS",t:"17:00 – 19:00",c:"ielts"},
+ {d:6,s:7,e:9,n:"Hóa",t:"07:00 – 09:00",c:"chem"},
+ {d:6,s:9.5,e:11.5,n:"Lý",t:"09:30 – 11:30",c:"physics"},
+ {d:6,s:19.25,e:21.25,n:"Toán",t:"19:15 – 21:15",c:"math"}
+];
+const board=document.getElementById("board");
+const corner=document.createElement("div");corner.className="corner";corner.textContent="GIỜ";board.appendChild(corner);
+days.forEach((day,i)=>{const h=document.createElement("div");h.className="dayhead"+(i===6?" sun":"");h.textContent=day;board.appendChild(h)});
+const times=document.createElement("div");times.className="timecol";
+for(let h=6;h<22;h++){const x=document.createElement("div");x.className="hour";x.textContent=String(h).padStart(2,"0")+":00";times.appendChild(x)}
+board.appendChild(times);
+for(let d=0;d<7;d++){
+ const col=document.createElement("div");col.className="daycol";
+ events.filter(x=>x.d===d).forEach(ev=>{
+  const card=document.createElement("div");card.className="lesson "+ev.c;
+  card.style.top=((ev.s-6)*48+3)+"px";
+  card.style.height=((ev.e-ev.s)*48-6)+"px";
+  const name=document.createElement("b");name.textContent=ev.n;
+  const time=document.createElement("span");time.textContent=ev.t;
+  card.append(name,time);col.appendChild(card);
+ });
+ board.appendChild(col);
+}
+</script>
+</body>
+</html>

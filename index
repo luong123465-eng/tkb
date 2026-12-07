@@ -1,0 +1,45 @@
+</style>
+</head>
+<body>
+<header>
+  <h1>Thời khóa biểu ♡</h1>
+  <p>Một tuần nhẹ nhàng, học tập có kế hoạch</p>
+</header>
+<main class="wrap">
+  <div class="toolbar">
+    <button class="primary" onclick="window.print()">In / Lưu PDF</button>
+    <button onclick="resetSchedule()">Khôi phục lịch ban đầu</button>
+  </div>
+  <div class="note">Lịch học trên trường: Thứ 2 – Thứ 7, 07:00–11:15. Kéo ngang trên điện thoại để xem đủ 7 ngày.</div>
+  <section class="grid" id="schedule" aria-label="Thời khóa biểu 7 ngày"></section>
+  <footer>Made with ♡ · Bạn có thể chỉnh lịch trực tiếp trong phần dữ liệu của trang.</footer>
+</main>
+<script>
+const initial = [
+ {day:"Thứ 2",items:[["07:00–11:15","Học trên trường","school"]]},
+ {day:"Thứ 3",items:[["07:00–11:15","Học trên trường","school"],["Chưa đặt giờ","IELTS","ielts","tbd"]]},
+ {day:"Thứ 4",items:[["07:00–11:15","Học trên trường","school"],["17:00–19:00","Toán","math"],["19:00–21:00","Lý","physics"]]},
+ {day:"Thứ 5",items:[["07:00–11:15","Học trên trường","school"],["19:30–21:30","Hóa","chem"]]},
+ {day:"Thứ 6",items:[["07:00–11:15","Học trên trường","school"],["15:00–19:00","Toán","math"]]},
+ {day:"Thứ 7",items:[["07:00–11:15","Học trên trường","school"],["17:00–19:00","IELTS","ielts"]]},
+ {day:"Chủ nhật",items:[["07:00–09:00","Hóa","chem"],["09:30–11:30","Lý","physics"],["19:15–21:15","Toán","math"]]}
+];
+function render(data){
+ const root=document.getElementById('schedule'); root.innerHTML='';
+ data.forEach(d=>{
+  const col=document.createElement('article');col.className='day';
+  const title=document.createElement('h2');title.textContent=d.day;col.appendChild(title);
+  d.items.forEach(it=>{
+   const card=document.createElement('div');card.className='event '+it[2]+(it[3]?' '+it[3]:'');
+   const strong=document.createElement('strong');strong.textContent=it[1];
+   const time=document.createElement('small');time.className='time';time.textContent=it[0];
+   card.append(strong,time);col.appendChild(card);
+  });
+  root.appendChild(col);
+ });
+}
+function resetSchedule(){render(initial)}
+render(initial);
+</script>
+</body>
+</html>
